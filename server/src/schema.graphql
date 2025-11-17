@@ -1,0 +1,81 @@
+type Review {
+    id: Int!
+    user: User!
+    item: Item!
+    rating: Float!
+    reviewTxt: String
+    dateCreated: String!
+    isDeleted: Boolean!
+    isFlagged: Boolean!
+}
+
+type User {
+    id: Int!
+    name: String!
+    isBlocked: Boolean!
+}
+
+type Item {
+    id: Int!
+    title: String!
+}
+
+type FullItem {
+    id: Int!
+    title: String!
+    desc: String!
+    tags: [String!]!
+    price: Float!
+    discount: Float!
+    reviewRating: Float!
+    reviewCount: Int!
+    isSpecial: Boolean!
+    imgUrl: String
+}
+
+type ReviewCountsPerDay {
+    dates: [String!]
+    counts: [Int!]
+}
+
+type ReviewMeansPerDay {
+    dates: [String!]
+    means: [Float!]
+}
+
+input FullItemInput {
+    title: String!
+    desc: String!
+    tags: [String!]!
+    price: Float!
+    discount: Float!
+    isSpecial: Boolean!
+    imgUrl: String!
+}
+
+type Query {
+    helloWorld: String!
+    getItem(id: Int!): FullItem!
+    getAllItems: [FullItem!]!
+    getFlaggedReviews: [Review!]!
+    getAllUsers: [User!]!
+    getReviewCountsPrevDays: ReviewCountsPerDay!
+    getMeanRatingPrevDays: ReviewMeansPerDay!
+}
+
+type Mutation {
+    # https://stackoverflow.com/a/44773532
+    deleteReview(id: Int!): Int!
+    undeleteReview(id: Int!): Int!
+    flagReview(flagStatus: Boolean!, id: Int!): Int!
+    blockUser(userId: Int!, blockStatus: Boolean!): Int!
+    createItem(item: FullItemInput!): Int!
+    editItem(id: Int!, item: FullItemInput!): Int!
+    deleteItem(id: Int!): Int!
+}
+
+type Subscription {
+    getRecentReviews: [Review!]!
+    getReviewCountToday: Int!
+    getMeanRatingToday: Float!
+}
